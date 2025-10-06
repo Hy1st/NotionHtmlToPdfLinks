@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using System.Web;
 
 namespace NotionHtmlToPdfLinks;
@@ -26,28 +26,6 @@ class Program
             string newFilePath = Path.Combine(folder, fileTitle);
             changeName(dir[i], newFilePath);
         }
-
-
-        /*
-        string filename = "Explore 261340b17c4980f9aa9be784a359d0d4.html";
-
-        string newFilename = "Explore.html";
-        string oldFilePath = Path.Combine(folder, filename);
-
-        string newFilePath = Path.Combine(folder, newFilename);
-
-        try
-        {
-            File.Move(oldFilePath, newFilePath);
-
-            Console.WriteLine($"File {filename} -> {newFilename}");
-        }
-        catch (IOException ex)
-        {
-            Console.WriteLine("Error: " + ex.Message);
-        }
-        */
-
     }
 
     static string getFileTitle(string path)
@@ -112,29 +90,5 @@ class Program
             }
         }
         File.WriteAllText(filepath, html);
-    }
-            /*
-            string pdfHref = Path.ChangeExtension(hrefWithSpace, ".pdf");
-
-            string newPath = Path.Combine(Path.GetDirectoryName(filepath), pdfHref);
-            if (File.Exists(newPath))
-            {
-                string filename = getFileTitle(newPath);
-                Console.WriteLine($"Link target: {filename}");
-            }
-            else
-            {
-                Console.WriteLine($"⚠ Missing file for link: {newPath}");
-            }
-
-            html = html.Replace(originalHref, pdfHref);
-        }
-
-        File.WriteAllText(filepath, html);
-        Console.WriteLine($"Updated links in {filepath}");
-        */
-    static void replaceOldFileName(Match match)
-    {
-        
     }
 }
